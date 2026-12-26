@@ -1,0 +1,46 @@
+# Packaging for macOS. See INSTALL.md for how partners install the result.
+appId: com.akshaysingh.clippy
+productName: Clippy
+copyright: For private use by its owner and partners.
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+# The Claude Code CLI is a native binary the agent SDK runs as a process, so it
+# can't stay inside the app archive.
+asarUnpack:
+  - node_modules/@anthropic-ai/claude-agent-sdk-darwin-*/**
+  # DuckDB for Data Studio (Stage 37): a native module and its library can't load from inside the archive.
+  - node_modules/@duckdb/node-bindings-darwin-*/**
+# The computer-use helper (Stage 25), built by native/build-helper.sh.
+extraResources:
+  - from: native/bin/cu-helper
+    to: cu-helper
+afterSign: scripts/after-sign.cjs
+mac:
+  target:
+    - target: dmg
+      arch: arm64
+  category: public.app-category.productivity
+  icon: build/icon.icns
+  # No Apple Developer ID yet: ad-hoc signed only, so it runs on Apple
+  # Silicon but isn't notarised (see INSTALL.md for the first-open step).
+  identity: '-'
+  # Then signed again with this Mac's "Clippy Local Signing" certificate, if it has one
+  # (npm run signing-cert), so privacy permissions carry over between builds.
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  notarize: false
+  extendInfo:
+    LSMinimumSystemVersion: '13.0'
+    NSMicrophoneUsageDescription: Clippy listens only while you hold the talk key or press the mic button, and turns speech into text on your Mac.
+    NSScreenCaptureUsageDescription: Clippy captures your screen when you press Capture or the capture shortcut, and for computer use when you've turned it on.
+protocols:
+  - name: Clippy link
+    schemes:
+      - clippy
+dmg:
+  title: Clippy ${version}
+  artifactName: Clippy-${version}-arm64.${ext}

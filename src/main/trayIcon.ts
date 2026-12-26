@@ -1,0 +1,6 @@
+// The menu-bar icon: a ring with a dot, as a macOS template image (black with
+// alpha; macOS tints it for light and dark menu bars). Generated as PNG and
+// embedded here so packaging needs no extra files.
+
+export const TRAY_ICON_1X = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAjklEQVR42mNgoDFQAOJ+IN4PxO+heD9UTIFYQxqA+D8B3EDIkPloGs5DxeZD2chy84lxCUiTAxY1DmgGNmALE2RDBPC4WgDNMJQw60eScMBiiQIWl8HU9yNL7EdyDS7vonsD5qr9yILvsQSgApbYUsASMe9pYhDVvEa1wKZa9FMtQVI1i1A101K1GCELAAAJTHhF8QA/AAAAAABJRU5ErkJggg=='
+export const TRAY_ICON_2X = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAABCUlEQVR42u1Y7Q2FIAx0BEZhBEZwBEdwBDZhBEdgBEZwBEd4DxP8Qx7lUDSX+JrcL2259NryMQx/u8d0xBzhInwGl77pu0motNAa8QGxJh/Vm8wYsTUQybGlGF2yslwgkmO5kq3dMXQkcyCcIYWQ2b/bCJPBgr5NpCSZPNhBOv0ryQcXcCnIdEL6SYg3IlKVuklfnFul7hOlmztmBs3ULDmthZrpZb4wPJvSqgGZjw5TJ6XTqFyhsoD94WMrPgGVzTUGt0L3tPo5VF8jyFSbyCX5DFqnLYQMQMi8mtAjktEVNV3b0w1Guq2DcnOlO37QHdAoj7CUh3y6axDlRZHyKk372ED5HPNO+wKqA95AWZfnZQAAAABJRU5ErkJggg=='
