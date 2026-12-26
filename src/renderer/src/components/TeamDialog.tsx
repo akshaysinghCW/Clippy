@@ -252,7 +252,7 @@ export function TeamDialog({ app, onState, joinCode, onClose }: Props): React.JS
 
               {canManage && (
                 <>
-                  <div className="step-heading">Invite a partner</div>
+                  <div className="step-heading">Invite a teammate</div>
                   <div className="team-inline">
                     <select value={inviteRole} onChange={(e) => setInviteRole(e.target.value as 'member' | 'admin')} aria-label="Invite as">
                       <option value="member">as a member</option>
@@ -282,7 +282,7 @@ export function TeamDialog({ app, onState, joinCode, onClose }: Props): React.JS
                       <code>{created.link}</code>
                       <button onClick={() => void act(async () => (await api.copyText(created.link), setCopied(true)))}>{copied ? 'Copied' : 'Copy'}</button>
                       <p className="panel-empty">
-                        Send it to your partner. It works for 7 days. They need Clippy installed and to sign in, then they
+                        Send it to your teammate. It works for 7 days. They need Clippy installed and to sign in, then they
                         open the link (or paste it in Team → Check invite).
                       </p>
                     </div>

@@ -2,7 +2,7 @@
 # After a build (npm run dist runs this last): put the new app in
 # /Applications, replacing the old one, and remove the loose copy the build
 # leaves in dist/mac-arm64. That way this Mac has one copy, in Applications,
-# and Launchpad shows only that one. Partners still install from the .dmg.
+# and Launchpad shows only that one. Everyone else installs from the .dmg.
 #
 #   npm run install-app    # do it again without rebuilding
 set -e

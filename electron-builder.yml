@@ -1,7 +1,7 @@
-# Packaging for macOS. See INSTALL.md for how partners install the result.
+# Packaging for macOS. See INSTALL.md for how to install the result.
 appId: com.akshaysingh.clippy
 productName: Clippy
-copyright: For private use by its owner and partners.
+copyright: Copyright © 2026 Akshay Singh
 directories:
   output: dist
   buildResources: build

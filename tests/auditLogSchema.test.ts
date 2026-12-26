@@ -15,7 +15,7 @@ const log = (who = OWNER) => as<{ action: string; target: string; actor_id: stri
 beforeEach(async () => {
   db = await freshDatabase()
   for (const [id, email] of [[OWNER, 'o@x.com'], [ADMIN, 'a@x.com'], [MEMBER, 'm@x.com'], [STRANGER, 's@x.com']] as const) await addUser(db, id, email)
-  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Partners') as id"))[0]!.id
+  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Bakery') as id"))[0]!.id
   for (const [who, role] of [[ADMIN, 'admin'], [MEMBER, 'member']] as const) {
     const [row] = await as<{ code: string }>(db, OWNER, 'select public.create_invite($1, $2) as code', [team, role])
     await as(db, who, 'select public.accept_invite($1)', [row!.code])
@@ -39,7 +39,7 @@ describe('the audit log', () => {
     await as(db, OWNER, "select public.set_member_role($1, $2, 'admin')", [team, MEMBER])
     await as(db, OWNER, 'insert into public.member_budgets (team_id, user_id, monthly_usd, updated_by) values ($1, $2, 25, $3)', [team, MEMBER, OWNER])
     await as(db, OWNER, 'select public.remove_member($1, $2)', [team, MEMBER])
-    await as(db, OWNER, "select public.rename_team($1, 'Partners Ltd')", [team])
+    await as(db, OWNER, "select public.rename_team($1, 'Bakery Ltd')", [team])
     const rest = (await log()).slice(7)
     expect(rest.map((e) => [e.action, e.target])).toEqual([
       ['settings.changed', ''],
@@ -49,7 +49,7 @@ describe('the audit log', () => {
       ['member.role', 'm'],
       ['budget.set', 'm'],
       ['member.removed', 'm'],
-      ['team.renamed', 'Partners Ltd']
+      ['team.renamed', 'Bakery Ltd']
     ])
     expect(rest[1]!.details).toEqual({ instructions: { from: 'Be brief.', to: 'Be very brief.' } })
     expect(rest[4]!.details).toEqual({ from: 'member', to: 'admin' })

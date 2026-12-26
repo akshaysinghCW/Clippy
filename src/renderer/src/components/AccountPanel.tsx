@@ -65,7 +65,7 @@ export function AccountPanel({ app, onState }: Props): React.JSX.Element {
       ) : (
         <>
           <p className="account-note">
-            Sign in to create a team or join your partners&apos; team. Your chats, files and API key stay on this Mac.
+            Sign in to create a team or join your teammates&apos; team. Your chats, files and API key stay on this Mac.
           </p>
           <form
             className="account-email"

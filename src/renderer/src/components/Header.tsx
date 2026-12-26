@@ -131,7 +131,7 @@ export function Header(props: Props): React.JSX.Element {
           <ToolbarButton
             icon={team ? Users : UserRound}
             label={team ?? 'Sign in'}
-            hint={team ? `Your team, ${team}, and your partners` : 'Sign in to work with your partners'}
+            hint={team ? `Your team, ${team}` : 'Sign in to work with your team'}
             onClick={props.onTeam}
           />
         )}

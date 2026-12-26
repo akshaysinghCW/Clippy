@@ -33,7 +33,7 @@ beforeEach(async () => {
   for (const [id, email] of [[OWNER, 'o@x.com'], [ADMIN, 'a@x.com'], [MEMBER, 'm@x.com'], [STRANGER, 's@x.com']] as const) {
     await addUser(db, id, email)
   }
-  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Partners') as id"))[0]!.id
+  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Bakery') as id"))[0]!.id
   otherTeam = (await as<{ id: string }>(db, STRANGER, "select public.create_team('Elsewhere') as id"))[0]!.id
   await joinTeam(team, ADMIN, OWNER, 'admin')
   await joinTeam(team, MEMBER)

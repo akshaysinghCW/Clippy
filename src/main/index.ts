@@ -2486,7 +2486,7 @@ function registerIpc(): void {
     const id = uuid(chatId, 'chat')
     const share = chatStore().getShare(id)
     const title = chatStore().getChat(id)?.summary.title ?? 'this chat'
-    const ok = await confirm(`Stop sharing \u201c${title}\u201d?`, 'Your partners won\u2019t see it any more. Your own copy stays on your Mac.', 'Stop sharing')
+    const ok = await confirm(`Stop sharing \u201c${title}\u201d?`, 'Your teammates won\u2019t see it any more. Your own copy stays on your Mac.', 'Stop sharing')
     if (!ok) return state()
     if (share && teamData) await teamData.unshare(share.sharedId)
     chatStore().setShare(id, null)

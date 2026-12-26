@@ -4,7 +4,7 @@
 //
 // Since Dec 2026 a project chosen in Settings (an address and its publishable
 // key, kept in settings.json) wins over the built-in one, so the owner can
-// switch projects without rebuilding. Partners keep the built-in one.
+// switch projects without rebuilding. Teammates keep the built-in one.
 
 export interface BackendConfig {
   url: string

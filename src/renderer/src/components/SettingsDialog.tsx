@@ -471,7 +471,7 @@ function SummonRow({ app, apply }: { app: AppState; apply: (fn: () => Promise<Ap
 
 /**
  * Settings → Team server (Dec 2026): use another Supabase project without
- * rebuilding. The project built into this copy stays the default (partners
+ * rebuilding. The project built into this copy stays the default (teammates
  * keep it); a project chosen here wins over it. Switching signs you out and
  * restarts Clippy.
  */

@@ -19,7 +19,7 @@ const publish = (who: string, t = team) =>
 beforeEach(async () => {
   db = await freshDatabase()
   for (const [id, email] of [[OWNER, 'o@x.com'], [ADMIN, 'a@x.com'], [MEMBER, 'm@x.com'], [STRANGER, 's@x.com']] as const) await addUser(db, id, email)
-  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Partners') as id"))[0]!.id
+  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Bakery') as id"))[0]!.id
   otherTeam = (await as<{ id: string }>(db, STRANGER, "select public.create_team('Elsewhere') as id"))[0]!.id
   for (const [who, role] of [[ADMIN, 'admin'], [MEMBER, 'member']] as const) {
     const [row] = await as<{ code: string }>(db, OWNER, 'select public.create_invite($1, $2) as code', [team, role])

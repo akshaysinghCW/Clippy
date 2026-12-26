@@ -62,7 +62,7 @@ beforeAll(async () => {
       }
       if (u.pathname === '/auth/v1/logout') { res.writeHead(204); return res.end() }
       if (u.pathname === '/rest/v1/profiles') return json(200, { email: 'me@example.com', display_name: 'Me' })
-      if (u.pathname === '/rest/v1/team_members') return json(200, [{ role: 'owner', teams: { id: TEAM, name: 'Partners' } }])
+      if (u.pathname === '/rest/v1/team_members') return json(200, [{ role: 'owner', teams: { id: TEAM, name: 'Bakery' } }])
       if (u.pathname.startsWith('/storage/v1/object/') && u.pathname.endsWith('/releases/latest.json')) {
         return json(200, { version: '0.99.0', url: 'https://example.com/Clippy-0.99.0.dmg', notes: 'Shared chats' })
       }
@@ -116,7 +116,7 @@ describe('sign-in, end to end with supabase-js', () => {
       signedIn: true,
       email: 'me@example.com',
       displayName: 'Me',
-      teams: [{ id: TEAM, name: 'Partners', role: 'owner' }],
+      teams: [{ id: TEAM, name: 'Bakery', role: 'owner' }],
       currentTeamId: TEAM,
       pending: null,
       error: null

@@ -20,7 +20,7 @@ const inbox = (who: string) => as<{ kind: string }>(db, who, 'select kind from p
 beforeEach(async () => {
   db = await freshDatabase()
   for (const [id, email] of [[OWNER, 'o@x.com'], [MEMBER, 'm@x.com'], [OTHER, 'p@x.com'], [STRANGER, 's@x.com']] as const) await addUser(db, id, email)
-  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Partners') as id"))[0]!.id
+  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Bakery') as id"))[0]!.id
   for (const who of [MEMBER, OTHER]) {
     const [row] = await as<{ code: string }>(db, OWNER, "select public.create_invite($1, 'member') as code", [team])
     await as(db, who, 'select public.accept_invite($1)', [row!.code])

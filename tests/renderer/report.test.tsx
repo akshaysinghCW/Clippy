@@ -7,7 +7,7 @@ const draft: ReportDraft = {
   diagnostics: 'App: Clippy 0.46.0\nRecent errors:\n- [share] push failed: token=[removed: a password or secret]',
   log: '2026-10-14T10:00:00.000Z INFO started\n2026-10-14T10:00:01.000Z INFO signed in as ann@acme.com',
   screenshot: 'data:image/png;base64,iVBORw0KGgo=',
-  destination: { kind: 'team', teamName: 'Partners' }
+  destination: { kind: 'team', teamName: 'Bakery' }
 }
 
 describe('Report a problem', async () => {
@@ -19,7 +19,7 @@ describe('Report a problem', async () => {
     expect(html).toContain('Removed before sending: 1 × a password or secret.')
     expect(html).toContain('an email address')
     expect(html).toContain('data:image/png;base64,iVBORw0KGgo=')
-    expect(html).toContain('Send to Partners')
+    expect(html).toContain('Send to Bakery')
     expect(html).toContain('2 lines')
   })
 

@@ -24,13 +24,13 @@ beforeEach(async () => {
   await addUser(db, ADMIN, 'admin@example.com')
   await addUser(db, MEMBER, 'member@example.com')
   await addUser(db, STRANGER, 'stranger@example.com')
-  const [row] = await as<{ id: string }>(db, OWNER, "select public.create_team('Partners') as id")
+  const [row] = await as<{ id: string }>(db, OWNER, "select public.create_team('Bakery') as id")
   team = row!.id
 }, 30_000)
 
 describe('teams', () => {
   it('makes the creator the owner, and keeps the team hidden from everyone else', async () => {
-    expect(await as(db, OWNER, 'select name from public.teams')).toEqual([{ name: 'Partners' }])
+    expect(await as(db, OWNER, 'select name from public.teams')).toEqual([{ name: 'Bakery' }])
     expect(await as(db, OWNER, 'select user_id, role from public.team_members')).toEqual([{ user_id: OWNER, role: 'owner' }])
     expect(await as(db, STRANGER, 'select * from public.teams')).toEqual([])
     expect(await as(db, STRANGER, 'select * from public.team_members')).toEqual([])
@@ -68,9 +68,9 @@ describe('invites', () => {
   it('lets a person preview and join with a valid code, once', async () => {
     const code = await invite(OWNER)
     expect(code).toMatch(/^[0-9a-f]{40}$/)
-    expect(await as(db, MEMBER, 'select * from public.invite_preview($1)', [code])).toEqual([{ team_name: 'Partners', role: 'member' }])
+    expect(await as(db, MEMBER, 'select * from public.invite_preview($1)', [code])).toEqual([{ team_name: 'Bakery', role: 'member' }])
     await join(MEMBER, code)
-    expect(await as(db, MEMBER, 'select name from public.teams')).toEqual([{ name: 'Partners' }])
+    expect(await as(db, MEMBER, 'select name from public.teams')).toEqual([{ name: 'Bakery' }])
     // Single use: the next person can't use it, and the preview shows nothing.
     expect(await as(db, STRANGER, 'select * from public.invite_preview($1)', [code])).toEqual([])
     expect(await join(STRANGER, code).catch((e) => e.message)).toMatch(/isn't valid any more/)
@@ -131,8 +131,8 @@ describe('roles and leaving', () => {
   })
 
   it('lets admins rename, not members', async () => {
-    await as(db, ADMIN, "select public.rename_team($1, ' Partners LLP ')", [team])
-    expect(await as(db, MEMBER, 'select name from public.teams')).toEqual([{ name: 'Partners LLP' }])
+    await as(db, ADMIN, "select public.rename_team($1, ' Bakery LLP ')", [team])
+    expect(await as(db, MEMBER, 'select name from public.teams')).toEqual([{ name: 'Bakery LLP' }])
     expect(await as(db, MEMBER, "select public.rename_team($1, 'x')", [team]).catch((e) => e.message)).toMatch(/owner or an admin/)
   })
 })

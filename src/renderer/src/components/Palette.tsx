@@ -110,7 +110,7 @@ export function Palette({ app, locked, actions, onClose }: Props): React.JSX.Ele
     { id: 'connectors', label: 'Connectors', what: 'connectors' },
     { id: 'usage', label: 'Usage and budget', what: 'usage' },
     { id: 'capture', label: 'Screen capture settings', what: 'capture' },
-    ...(app.account.configured ? [{ id: 'team', label: app.account.signedIn ? 'Team and partners' : 'Sign in', what: 'team' as const }] : [])
+    ...(app.account.configured ? [{ id: 'team', label: app.account.signedIn ? 'Team' : 'Sign in', what: 'team' as const }] : [])
   ]
 
   return (

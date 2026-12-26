@@ -152,7 +152,7 @@ export function ChatList(props: Props): React.JSX.Element {
           </div>
           {inbox && props.renderInbox?.(() => setInbox(false))}
           {shared.length === 0 ? (
-            <p className="panel-empty">Chats you or your partners share appear here.</p>
+            <p className="panel-empty">Chats you or your teammates share appear here.</p>
           ) : (
             <ul>
               {shared.map((c) => (

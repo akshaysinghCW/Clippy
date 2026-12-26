@@ -2,6 +2,8 @@
 
 Clippy is a Mac app that puts an AI agent (Claude) to work inside one folder you choose. Ask it to read, write, organize, analyze or build things, and watch each step as it happens. It runs on your own Anthropic API key, and your chats, files and keys stay on your Mac.
 
+![Clippy's main window: the agent found duplicate items on a bakery's menu, showing its steps, a table and its to-do list](docs/screenshots/chat.png)
+
 ## Features
 
 ### Chat with an agent that does the work
@@ -17,6 +19,8 @@ Clippy is a Mac app that puts an AI agent (Claude) to work inside one folder you
 - **Safe mode:** read-only.
 - **Sandboxed commands:** shell commands run in macOS's sandbox, and each new website needs your OK.
 - **Undo:** take back any message's file changes, and see uncommitted Git changes.
+
+![An approval card: the agent asks before editing a file, and shows the change line by line](docs/screenshots/approval.png)
 
 ### Your files
 - Preview text, Markdown, images and PDFs.
@@ -35,10 +39,14 @@ Clippy is a Mac app that puts an AI agent (Claude) to work inside one folder you
 - **Workflows:** a fixed series of steps, with checks along the way.
 - **Testing:** test prompts, experiments scored against a rubric, version history, and a side-by-side playground.
 
+![Agent Studio: two profiles, each with its own model, instructions and tools](docs/screenshots/agent-studio.png)
+
 ### Automate
 - **Scheduled tasks:** on a schedule, or when files change, an email arrives, a calendar event is coming up, or a connector finds something new.
 - **Proactive suggestions:** what to do next, shown on your Today page.
 - **Today page:** live widgets showing numbers, lists, tables and charts.
+
+![The Today page: a number, a bar chart, a list and a table, each kept up to date by a task](docs/screenshots/today.png)
 
 ### Data Studio
 - Turn the folder's CSV, Excel, JSON and Parquet files into tables, and ask questions in plain English.
@@ -56,9 +64,20 @@ Clippy is a Mac app that puts an AI agent (Claude) to work inside one folder you
 - **Live shared chats:** teammates join in real time. Side threads, @mentions and private notes.
 - Team rules for the agent, spending budgets, an activity log, and publishing skills, profiles, workflows and pages to the whole team.
 
+### Made for the Mac
+- Light and Dark follow your Mac, and settings are grouped like System Settings.
+- An optional see-through sidebar, keyboard shortcuts, and a menu bar icon.
+
+<p>
+  <img src="docs/screenshots/dark.png" alt="Clippy in Dark mode" width="49%">
+  <img src="docs/screenshots/settings.png" alt="Clippy's Settings window" width="49%">
+</p>
+
 ### Built to be dependable
 - Works offline, checks for problems before starting, and backs up your chats every day.
 - A built-in problem reporter that removes keys and passwords before anything is sent.
+
+*The screenshots use sample data.*
 
 ## Requirements
 

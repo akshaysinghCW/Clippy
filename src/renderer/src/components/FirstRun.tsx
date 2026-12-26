@@ -9,7 +9,7 @@ interface Props {
   onState: (state: AppState) => void
 }
 
-/** First-run setup for a new partner: what the app is, their API key, a working folder. */
+/** First-run setup for a new user: what the app is, their API key, a working folder. */
 export function FirstRun({ app, onState }: Props): React.JSX.Element {
   const [step, setStep] = useState<'welcome' | 'key' | 'folder'>('welcome')
   const [key, setKey] = useState('')

@@ -20,7 +20,7 @@ const send = (who: string, text = 'summarise README.md') =>
 beforeEach(async () => {
   db = await freshDatabase()
   for (const [id, email] of [[HOST, 'h@x.com'], [GUEST, 'g@x.com'], [OTHER, 'o@x.com'], [STRANGER, 's@x.com']] as const) await addUser(db, id, email)
-  team = (await as<{ id: string }>(db, HOST, "select public.create_team('Partners') as id"))[0]!.id
+  team = (await as<{ id: string }>(db, HOST, "select public.create_team('Bakery') as id"))[0]!.id
   for (const who of [GUEST, OTHER]) {
     const [row] = await as<{ code: string }>(db, HOST, "select public.create_invite($1, 'member') as code", [team])
     await as(db, who, 'select public.accept_invite($1)', [row!.code])

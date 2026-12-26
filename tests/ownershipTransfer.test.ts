@@ -15,7 +15,7 @@ const OUTSIDER = '00000000-0000-4000-8000-000000000003'
 const guide = readFileSync(join(__dirname, '..', 'docs', 'ADMIN-GUIDE.md'), 'utf8')
 const block = /<!-- transfer-sql: start -->\s*```sql\n([\s\S]*?)```\s*<!-- transfer-sql: end -->/.exec(guide)?.[1]
 const transfer = (team: string, from: string, to: string): string =>
-  block!.replace("'Partners'", `'${team}'`).replace("'current.owner@example.com'", `'${from}'`).replace("'new.owner@example.com'", `'${to}'`)
+  block!.replace("'My team'", `'${team}'`).replace("'current.owner@example.com'", `'${from}'`).replace("'new.owner@example.com'", `'${to}'`)
 
 let db: PGlite
 let team: string
@@ -33,7 +33,7 @@ beforeEach(async () => {
   await addUser(db, OWNER, 'Owner@x.com')
   await addUser(db, ADMIN, 'admin@x.com')
   await addUser(db, OUTSIDER, 'out@x.com')
-  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Partners') as id"))[0]!.id
+  team = (await as<{ id: string }>(db, OWNER, "select public.create_team('Bakery') as id"))[0]!.id
   const [inv] = await as<{ code: string }>(db, OWNER, "select public.create_invite($1, 'admin') as code", [team])
   await as(db, ADMIN, 'select public.accept_invite($1)', [inv!.code])
 }, 30_000)
@@ -46,7 +46,7 @@ describe('the ownership transfer in ADMIN-GUIDE.md', () => {
   it('makes the new owner the owner, and the old one an admin, in the log too', async () => {
     // Nobody can do it through the app.
     expect(await err(as(db, OWNER, "select public.set_member_role($1, $2, 'admin')", [team, OWNER]))).toMatch(/can't be changed/)
-    await asAdministrator(transfer('Partners', 'owner@x.com', 'ADMIN@x.com'))
+    await asAdministrator(transfer('Bakery', 'owner@x.com', 'ADMIN@x.com'))
     expect(await roles()).toEqual({ [OWNER]: 'admin', [ADMIN]: 'owner' })
     // The new owner can do owner things; the old one can't.
     await as(db, ADMIN, "select public.set_member_role($1, $2, 'member')", [team, OWNER])
@@ -57,11 +57,11 @@ describe('the ownership transfer in ADMIN-GUIDE.md', () => {
 
   it('refuses wrong names, emails and roles, and changes nothing', async () => {
     expect(await err(asAdministrator(transfer('Nope', 'owner@x.com', 'admin@x.com')))).toMatch(/No team, or more than one/)
-    expect(await err(asAdministrator(transfer('Partners', 'owner@x.com', 'nobody@x.com')))).toMatch(/exactly one account/)
-    expect(await err(asAdministrator(transfer('Partners', 'admin@x.com', 'owner@x.com')))).toMatch(/isn't this team's owner/)
-    expect(await err(asAdministrator(transfer('Partners', 'owner@x.com', 'out@x.com')))).toMatch(/must already be in the team/)
-    await as(db, OUTSIDER, "select public.create_team('Partners')")
-    expect(await err(asAdministrator(transfer('Partners', 'owner@x.com', 'admin@x.com')))).toMatch(/more than one team/)
+    expect(await err(asAdministrator(transfer('Bakery', 'owner@x.com', 'nobody@x.com')))).toMatch(/exactly one account/)
+    expect(await err(asAdministrator(transfer('Bakery', 'admin@x.com', 'owner@x.com')))).toMatch(/isn't this team's owner/)
+    expect(await err(asAdministrator(transfer('Bakery', 'owner@x.com', 'out@x.com')))).toMatch(/must already be in the team/)
+    await as(db, OUTSIDER, "select public.create_team('Bakery')")
+    expect(await err(asAdministrator(transfer('Bakery', 'owner@x.com', 'admin@x.com')))).toMatch(/more than one team/)
     expect(await roles()).toEqual({ [OWNER]: 'owner', [ADMIN]: 'admin' })
   })
 })

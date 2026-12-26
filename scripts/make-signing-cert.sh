@@ -7,7 +7,7 @@
 # recognises an app across builds only by an Apple Team ID (Apple Developer
 # Program), so it asks once for each new build.
 # Run once: npm run signing-cert
-# It's not an Apple certificate: partners' Macs treat the app as before
+# It's not an Apple certificate: other people's Macs treat the app as before
 # (unidentified developer, see INSTALL.md). It never leaves this Mac and is
 # never committed.
 set -eu
